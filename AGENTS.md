@@ -34,12 +34,11 @@ Backend has `unittest` regression tests in `LoggedApi/tests/` (run with `python 
 
 - **Layered**: router → service → model/schema. Never put DB queries in routers.
 - **JSON is camelCase, Python is snake_case.** Every Pydantic schema uses `alias_generator=to_camel, populate_by_name=True`. Responses serialize to camelCase (`mediaId`, `coverUrl`); requests accept either form.
-- **Router prefixes** (note which are NOT under `/api`): `/auth`, `/api/media`, `/api/media-logs`, `/api/favorites`, `/api/backlog`, `/api/igdb`, `/api/tmdb`.
-- **Schema changes need a light migration.** No Alembic: declare new columns for existing tables in `_ADDED_COLUMNS` in `database.py`; `ensure_columns()` runs on startup and issues idempotent `ALTER TABLE`. New tables just need to be imported before `create_all`. Tables of removed features go in `_OBSOLETE_TABLES` and are dropped by `drop_obsolete_tables()` on startup.
+- **Router prefixes** (note which are NOT under `/api`): `/auth`, `/api/media`, `/api/media-logs`, `/api/favorites`, `/api/backlog`, `/api/igdb`, `/api/tmdb`, `/api/import`, `/api/suwayomi`, `/api/integrations`, `/api/review`.
+- **Schema changes use Alembic.** Add a revision under `migrations/versions/`, run `alembic upgrade head` and `alembic check`. Startup does not create or alter tables. Pre-Alembic databases are stamped `0001_baseline` once (`scripts/check_schema_state.py` guides the entrypoint).
 - **Media logs carry progress** (`progress`/`progress_total`, unit implied by media type) and the media types include `music`.
-- **DB is auto-created, no migrations.** `main.py` lifespan calls `Base.metadata.create_all`. `alembic` is in `requirements.txt` but unconfigured (no `alembic.ini`). Schema changes require a DB drop or manual alter; `logged.db` is gitignored.
-- **Model import ordering gotcha**: `models/__init__.py` only imports `Media`, `MediaListItem`, `MediaLog`, `Tag`. `User` gets registered only because `main.py` imports routers → services → that model. When adding a model, ensure it is imported before `create_all` runs or its table won't be created.
-- **Uploads**: images stored in `LoggedApi/uploads/` (gitignored except `.gitkeep`), served at `/uploads/*` via `StaticFiles` mount. Validation in `services/image_storage.py` (`.jpg/.jpeg/.png/.webp/.gif`, 10MB max).
+- **Tests create the schema from metadata**: `tests/test_mvp_regressions.py` calls `Base.metadata.create_all` on a temp DB. When adding a model, ensure it is imported before that call or its table won't be created in tests.
+- **Uploads**: images stored in `LoggedApi/uploads/` (gitignored except `.gitkeep`), served at `/uploads/*` via `StaticFiles` mount. Validation in `services/image_storage.py` (`.jpg/.jpeg/.png/.webp/.gif`, 10MB max, magic-byte check). URL downloads block loopback/private hosts unless `ALLOW_PRIVATE_IMAGE_URLS=true`.
 - **Auth is intentionally simple** (single-user, personal app): plaintext passwords in `auth_service.py`, no tokens, `user_id` passed as query param. Don't "fix" these unless explicitly asked.
 
 ## Frontend conventions (`LoggedApp/`)
