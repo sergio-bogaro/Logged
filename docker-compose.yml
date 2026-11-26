@@ -12,6 +12,7 @@ services:
     environment:
       DATABASE_URL: sqlite:////data/logged.db
       UPLOAD_DIR: /data/uploads
+      BACKUP_DIR: /data/backups
       CORS_ORIGINS: '["http://localhost:5173","http://localhost:8000"]'
       # Fallback de instância (opcional): cada usuário pode ter a própria chave no app.
       TMDB_API_KEY: ${TMDB_API_KEY:-}

@@ -20,6 +20,7 @@ services:
     environment:
       DATABASE_URL: sqlite:////data/logged.db
       UPLOAD_DIR: /data/uploads
+      BACKUP_DIR: /data/backups
       IGDB_CLIENT_ID: ${IGDB_CLIENT_ID:-}
       IGDB_CLIENT_SECRET: ${IGDB_CLIENT_SECRET:-}
       # Fallback de instância (opcional); o usuário pode ter a própria chave no app.
