@@ -1,0 +1,13 @@
+{
+  "include": ["LoggedApi"],
+  "exclude": [
+    "LoggedApi/tests",
+    "LoggedApi/**/__pycache__",
+    "LoggedApi/.venv",
+    "LoggedApp"
+  ],
+  "venvPath": "LoggedApi",
+  "venv": ".venv",
+  "typeCheckingMode": "basic",
+  "reportAttributeAccessIssue": false
+}
