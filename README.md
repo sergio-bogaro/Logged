@@ -9,8 +9,9 @@ veja estatísticas da sua biblioteca.
 - **Biblioteca unificada** — sete tipos de mídia, com status, progresso, notas e reviews.
 - **Favoritos, backlog e visualizações** — organize o que está assistindo, lendo ou jogando.
 - **Estatísticas** — gráficos e números da sua biblioteca.
-- **Importação e sincronização** — traga seu histórico de serviços como Letterboxd,
-  AniList, MyAnimeList, Goodreads, Trakt, IMDb, Grouvee, Kitsu, Simkl, Hardcover e outros.
+- **Importação e sincronização** — importe arquivos do Letterboxd, Goodreads, IMDb,
+  Grouvee e Infinite Backlog; mantenha AniList, MyAnimeList, Trakt, Kitsu, Simkl,
+  Hardcover, Open Library e Suwayomi sincronizados por integração.
 - **Integrações opcionais** — TMDB para filmes, IGDB para jogos e Suwayomi para mangás.
 - **Seus dados no seu servidor** — banco SQLite e imagens ficam em um volume Docker.
 - **Temas e idiomas** — temas claro/escuro (incluindo variantes roxa e verde) e interface
