@@ -78,13 +78,13 @@ Abra **http://localhost:5173** ou, de outro dispositivo da rede,
 Na primeira vez:
 
 1. Crie sua conta em **Registrar**.
-2. Siga o onboarding para escolher idioma, tema e tipos de mídia.
-3. Opcionalmente, configure as chaves de TMDB/IGDB em **Integrações**.
+2. Siga o onboarding para escolher idioma, tema, tipos de mídia, chaves de busca e conectar suas bibliotecas.
+3. Opcionalmente, ajuste as chaves de TMDB/IGDB em **Configurações → Chaves**.
 4. Comece adicionando títulos à biblioteca.
 
 > As chaves de API são opcionais. Sem a chave de um tipo, a busca e o tracking
 > correspondente ficam indisponíveis. Você pode configurá-las depois em
-> **Configurações → Integrações**.
+> **Configurações → Chaves**.
 
 ### Verificar se subiu
 
