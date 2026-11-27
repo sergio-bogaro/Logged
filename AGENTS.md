@@ -26,9 +26,13 @@ npm run build      # tsc -b && vite build  (the only configured typecheck path)
 npx tsc -b         # typecheck-only without emitting/bundling
 npm run lint       # eslint . --fix  (auto-fixes; there is no separate check-only script)
 npm run preview    # serve built dist/
+npm test           # Vitest unit/component tests (co-located *.test.ts[x])
+npm run test:coverage
+npm run test:e2e   # Playwright E2E against a fully mocked API (Chromium)
+npm run test:e2e:real  # optional smoke against a real API on :8001
 ```
 
-Backend has `unittest` regression tests in `LoggedApi/tests/` (run with `python -m unittest discover -s tests -v`). Frontend has no test suite; use `npx tsc -b`, `npx eslint .` and `npm run build` as checks.
+Backend has `unittest` regression tests in `LoggedApi/tests/` (run with `python -m unittest discover -s tests -v`). Frontend tests use Vitest + Testing Library in `src/**/*.test.ts[x]`, shared setup/factories in `src/test/`, and Playwright specs in `e2e/`. Run `npx tsc -b`, `npx eslint .`, `npm test` and `npm run build` as checks; install the browser once with `npx playwright install chromium` before `npm run test:e2e`.
 
 ## Backend conventions (`LoggedApi/`)
 
@@ -49,6 +53,7 @@ Backend has `unittest` regression tests in `LoggedApi/tests/` (run with `python 
 - **State split**: TanStack Query for server state, Redux Toolkit for client state (auth + UI settings only). Don't put API data in Redux.
 - **External media APIs** — AniList (anime/manga), OpenLibrary (books) and iTunes (music) are called from the browser directly. **TMDB (movies) and IGDB (games) are proxied through the backend** (`/api/tmdb/*`, `/api/igdb/*`) so the API keys never reach the browser: each user can set their own keys in the app (Integrations), with an optional instance fallback in `.env` (`TMDB_API_KEY`, `IGDB_CLIENT_ID`/`IGDB_CLIENT_SECRET`). RAWG/GameBrain are **not** used despite older docs mentioning them.
 - **i18n required for all user-facing strings** via `useTranslation()`. Locales: `public/locales/{en,pt-BR}/`.
+- **Tests**: co-located `*.test.ts[x]` with Vitest + jsdom + Testing Library; providers live in `src/test/render.tsx`; E2E is Playwright (`e2e/`) with stateful `page.route` mocks and never touches the real backend in CI. Journeys cover auth/onboarding, library/favorites/backlog, search/details/log CRUD, manual import, review actions and settings/integrations.
 - **Vite proxy**: `/anytype-api` → `http://127.0.0.1:31009/v1` (experimental, not yet wired into app code).
 
 ## Lint rules that bite (enforced in `eslint.config.js`)
